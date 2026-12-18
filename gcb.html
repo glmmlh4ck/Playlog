@@ -1,0 +1,6 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playlog</title><style>body{font-family:system-ui,sans-serif;background:#0b0b14;color:#eee;display:grid;place-items:center;height:100vh;margin:0}</style></head><body><p id="m">Conectando con Playlog…</p><script>
+const q=new URLSearchParams(location.search);
+try{window.opener&&window.opener.postMessage({gcb:1,code:q.get("code")||"",state:q.get("state")||"",error:q.get("error")||""},location.origin)}catch(e){}
+document.getElementById("m").textContent=q.get("code")?"Listo. Ya puedes cerrar esta ventana.":"No se pudo conectar. Cierra esta ventana.";
+setTimeout(()=>window.close(),400);
+</script></body></html>
