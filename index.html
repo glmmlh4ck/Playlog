@@ -2341,7 +2341,7 @@ function langCard(){return`<div class="card"><div class="row sp"><b>🌐 Idioma<
 function guestCard(){if(DRV.on&&DRV.err&&/caducada/.test(DRV.err))return`<div class="card alert"><b>☁️ Google Drive: sesión caducada</b><div class="mu" style="margin:4px 0 10px">Tus cambios nuevos se guardan en este dispositivo y se subirán a Drive al reconectar.</div><button class="pri" onclick="drvSync(true)">🔁 Reconectar</button></div>`;if(DRV.on)return"";return`<div class="card alert"><b>👋 Aún no has iniciado sesión</b><div class="mu" style="margin:4px 0 10px">Puedes usar Playlog igualmente, pero tus datos solo estarán en este dispositivo. Inicia sesión con Google y se guardan en tu Drive.</div><div class="row" style="flex-wrap:wrap"><button class="pri" onclick="drvStart()">Iniciar sesión con Google</button></div></div>`}
 function drvStart(){if(!gcid())return settingsSheet();drvConnect()}
 // ===== Sincronización con Google Drive (carpeta privada de la app, sin servidor) =====
-const GCID_DEFAULT=""; // pega aquí tu ID de cliente de Google (o ponlo desde Ajustes)
+const GCID_DEFAULT="211111564138-8gr6n8ka5n0frltg58fm2c8vnmidqn2d.apps.googleusercontent.com"; // pega aquí tu ID de cliente de Google (o ponlo desde Ajustes)
 const gcid=()=>{try{return localStorage.getItem("playlog_gcid")||GCID_DEFAULT}catch(_){return GCID_DEFAULT}};
 let DRV={};try{DRV=JSON.parse(localStorage.getItem("playlog_drv")||"{}")||{}}catch(_){}
 const drvStore=()=>{try{localStorage.setItem("playlog_drv",JSON.stringify(DRV))}catch(_){}};
